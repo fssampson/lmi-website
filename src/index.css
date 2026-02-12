@@ -1,0 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B017A;
+  --color-navy-light: #1a1194;
+  --color-navy-dark: #07014f;
+  --color-blue: #5078C8;
+  --color-blue-light: #6b8fd4;
+  --color-blue-dark: #3d62a8;
+  --color-blue-50: #eff4fb;
+  --color-blue-100: #dce6f6;
+  --color-blue-200: #b8ccee;
+
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --shadow-glass: 0 8px 32px rgba(11, 1, 122, 0.08);
+  --shadow-glass-lg: 0 16px 48px rgba(11, 1, 122, 0.12);
+  --shadow-navy: 0 4px 24px rgba(11, 1, 122, 0.25);
+}
+
+@layer base {
+  html {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    color: var(--color-slate-700);
+    background-color: #ffffff;
+  }
+}
