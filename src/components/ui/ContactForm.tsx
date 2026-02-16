@@ -7,14 +7,31 @@ type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 export default function ContactForm() {
   const [status, setStatus] = useState<FormStatus>('idle')
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setStatus('submitting')
 
-    // Simulate form submission — replace with Formspree or your endpoint
-    setTimeout(() => {
-      setStatus('success')
-    }, 1000)
+    const form = e.currentTarget
+    const formData = new FormData(form)
+
+    try {
+      const response = await fetch('https://formspree.io/f/xzdagdja', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json',
+        },
+      })
+
+      if (response.ok) {
+        setStatus('success')
+        form.reset()
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   if (status === 'success') {
@@ -103,6 +120,11 @@ export default function ContactForm() {
           placeholder="Tell us about your leadership development needs..."
         />
       </div>
+      {status === 'error' && (
+        <p className="text-red-300 text-sm">
+          Something went wrong. Please try again or email us directly at admin@lmileadership.com
+        </p>
+      )}
       <Button
         type="submit"
         variant="primary"
