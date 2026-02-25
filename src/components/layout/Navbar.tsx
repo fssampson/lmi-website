@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import lmiLogo from '../../assets/lmi-logo.png'
 import { motion, AnimatePresence } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { useScrollDirection } from '../../hooks/useScrollDirection'
@@ -26,12 +27,14 @@ export default function Navbar() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 sm:h-20 items-center justify-between">
             {/* Logo */}
-            <a href="#" className="flex items-center gap-2">
-              <div className={`text-2xl font-bold tracking-tight transition-colors duration-300 ${
-                isScrolled ? 'text-navy' : 'text-white'
-              }`}>
-                LMI
-              </div>
+            <a href="#" className="flex items-center">
+              <img
+                src={lmiLogo}
+                alt="Leadership Management International"
+                className={`h-10 sm:h-12 w-auto transition-all duration-300 ${
+                  isScrolled ? '' : 'mix-blend-multiply brightness-0 invert'
+                }`}
+              />
             </a>
 
             {/* Desktop nav */}
